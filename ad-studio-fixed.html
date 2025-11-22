@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AD Studio - Agência de Design, Branding e Motion Graphics. Transformamos negócios em marcas cinematográficas.">
+    <title>AD Studio | Design, Branding & Motion</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        adBlue: '#225B78',
+                        adGreen: '#91CD9B',
+                        adDark: '#1A465C',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'radial-gradient(circle at center, #2E6F8F 0%, #225B78 40%, #163B4D 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #225B78;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: #91CD9B;
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(145, 205, 155, 0.15);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #91CD9B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .reveal.delay-100 {
+            transition-delay: 0.1s;
+        }
+        
+        .reveal.delay-200 {
+            transition-delay: 0.2s;
+        }
+        
+        .reveal.delay-300 {
+            transition-delay: 0.3s;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A465C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #91CD9B;
+            border-radius: 4px;
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #91CD9B;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="fixed w-full z-50 top-0 left-0 py-4 px-6 backdrop-blur-md bg-[#225B78]/80 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-display font-bold text-white tracking-tighter">
+                AD <span class="text-adGreen">STUDIO</span>
+            </div>
+            <a href="#contato" class="hidden md:inline-block px-6 py-2 border border-adGreen text-adGreen hover:bg-adGreen hover:text-adBlue transition-colors font-semibold rounded-full text-sm uppercase tracking-widest">
+                Iniciar Projeto
+            </a>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center justify-center bg-hero-gradient px-6 pt-20 overflow-hidden">
+        <div class="absolute top-0 right-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
+            <div class="absolute top-1/4 right-[-10%] w-[500px] h-[500px] bg-adGreen rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-blue-400 rounded-full blur-[100px]"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto text-center z-10 reveal">
+            <h1 class="font-display font-extrabold text-5xl md:text-7xl lg:text-8xl leading-tight mb-6">
+                Design que posiciona.<br>
+                <span class="text-gradient">Estratégia que converte.</span>
+            </h1>
+            <p class="font-sans text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 font-light">
+                Transformamos negócios comuns em marcas cinematográficas. Una a profundidade do branding à velocidade do digital.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#contato" class="px-8 py-4 bg-adGreen text-adBlue font-bold text-lg rounded hover:scale-105 transition-transform shadow-[0_0_20px_rgba(145,205,155,0.4)]">
+                    Iniciar Projeto Agora
+                </a>
+                <a href="#portfolio" class="px-8 py-4 border border-white/30 text-white font-medium text-lg rounded hover:bg-white/10 transition-colors backdrop-blur-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play text-xs"></i> Ver Showreel
+                </a>
+            </div>
+            <p class="mt-6 text-xs text-gray-400 uppercase tracking-widest">Junte-se a marcas que lideram o mercado visual</p>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 bg-adDark relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <span class="text-adGreen font-display text-sm uppercase tracking-[0.2em] mb-4 block">Manifesto</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                    "Não fazemos apenas design. <br>Criamos legados visuais."
+                </h2>
+                <p class="text-gray-300 leading-relaxed text-lg">
+                    Em um mercado saturado de ruído visual, a mediocridade é invisível. A AD Studio nasceu para quebrar o padrão, fundindo autenticidade artística com inteligência de mercado.
+                </p>
+            </div>
+            <div class="space-y-6 reveal delay-200">
+                <div class="glass-card p-6 rounded-xl flex gap-4 items-start">
+                    <div class="text-adGreen text-2xl mt-1"><i class="fa-solid fa-film"></i></div>
+                    <div>
+                        <h3 class="font-display font-bold text-xl mb-2">Profundidade Cinematográfica</h3>
+                        <p class="text-gray-400 text-sm">Visuais que contam histórias sem dizer uma palavra.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-xl flex gap-4 items-start">
+                    <div class="text-adGreen text-2xl mt-1"><i class="fa-solid fa-rocket"></i></div>
+                    <div>
+                        <h3 class="font-display font-bold text-xl mb-2">Estratégia Futurista</h3>
+                        <p class="text-gray-400 text-sm">Design pensado para as telas de hoje e as tendências de amanhã.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-xl flex gap-4 items-start">
+                    <div class="text-adGreen text-2xl mt-1"><i class="fa-solid fa-fingerprint"></i></div>
+                    <div>
+                        <h3 class="font-display font-bold text-xl mb-2">Imersão Total</h3>
+                        <p class="text-gray-400 text-sm">Do logo ao motion, sua marca fala uma única língua poderosa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-adBlue">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl font-bold mb-4">O arsenal criativo para o seu crescimento</h2>
+                <div class="w-20 h-1 bg-adGreen mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card p-8 rounded-2xl reveal hover:bg-adGreen/10 group">
+                    <div class="w-12 h-12 bg-adGreen/20 rounded-lg flex items-center justify-center text-adGreen mb-6 group-hover:bg-adGreen group-hover:text-adBlue transition-colors">
+                        <i class="fa-solid fa-pen-nib text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-3">Branding & ID</h3>
+                    <p class="text-gray-300 text-sm">A alma do seu negócio traduzida em símbolos e cores. Marcas impossíveis de ignorar.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl reveal delay-100 hover:bg-adGreen/10 group">
+                    <div class="w-12 h-12 bg-adGreen/20 rounded-lg flex items-center justify-center text-adGreen mb-6 group-hover:bg-adGreen group-hover:text-adBlue transition-colors">
+                        <i class="fa-solid fa-share-nodes text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-3">Social Media</h3>
+                    <p class="text-gray-300 text-sm">Posts estáticos e carrosséis que param o scroll. Design para autoridade.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl reveal delay-200 hover:bg-adGreen/10 group">
+                    <div class="w-12 h-12 bg-adGreen/20 rounded-lg flex items-center justify-center text-adGreen mb-6 group-hover:bg-adGreen group-hover:text-adBlue transition-colors">
+                        <i class="fa-solid fa-play text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-3">Motion Design</h3>
+                    <p class="text-gray-300 text-sm">Dê vida à sua mensagem. Animações fluidas para anúncios e interfaces.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl reveal delay-300 hover:bg-adGreen/10 group">
+                    <div class="w-12 h-12 bg-adGreen/20 rounded-lg flex items-center justify-center text-adGreen mb-6 group-hover:bg-adGreen group-hover:text-adBlue transition-colors">
+                        <i class="fa-solid fa-eye text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-3">Direção Criativa</h3>
+                    <p class="text-gray-300 text-sm">Consultoria visual completa para lançamentos e reposicionamento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-24 px-6 bg-gradient-to-b from-adDark to-adBlue">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-24 reveal">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                    <div>
+                        <h2 class="font-display text-4xl font-bold text-white">Domine o Feed</h2>
+                        <p class="text-adGreen mt-2 font-mono uppercase tracking-wider">Social Media High-End</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="group relative overflow-hidden rounded-xl aspect-[4/5] bg-gray-800">
+                        <div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:opacity-40 transition-opacity" style="background-image: url('https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80');"></div>
+                        <div class="absolute bottom-0 left-0 p-6 w-full translate-y-4 group-hover:translate-y-0 transition-transform">
+                            <h4 class="font-display font-bold text-xl">TechVibe Startups</h4>
+                            <p class="text-sm text-gray-300 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">+40% engajamento orgânico</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-xl aspect-[4/5] bg-gray-800">
+                        <div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:opacity-40 transition-opacity" style="background-image: url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80');"></div>
+                        <div class="absolute bottom-0 left-0 p-6 w-full translate-y-4 group-hover:translate-y-0 transition-transform">
+                            <h4 class="font-display font-bold text-xl">Dr. Alencar</h4>
+                            <p class="text-sm text-gray-300 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Autoridade Premium</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-xl aspect-[4/5] bg-gray-800">
+                        <div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:opacity-40 transition-opacity" style="background-image: url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80');"></div>
+                        <div class="absolute bottom-0 left-0 p-6 w-full translate-y-4 group-hover:translate-y-0 transition-transform">
+                            <h4 class="font-display font-bold text-xl">Urban Burger</h4>
+                            <p class="text-sm text-gray-300 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Motion Graphics Food Porn</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full h-px bg-gradient-to-r from-transparent via-adGreen/50 to-transparent my-12"></div>
+
+            <div class="reveal">
+                <div class="mb-12">
+                    <h2 class="font-display text-4xl font-bold text-white">Marcas com DNA Único</h2>
+                    <p class="text-adGreen mt-2 font-mono uppercase tracking-wider">Branding & ID</p>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col md:flex-row group">
+                        <div class="md:w-1/2 h-64 md:h-auto bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80');"></div>
+                        <div class="md:w-1/2 p-10 flex flex-col justify-center">
+                            <h3 class="font-display font-bold text-3xl mb-2">Nexus Logistics</h3>
+                            <p class="text-gray-400 mb-6">Reposicionamento Enterprise. Redesign completo, frota e papelaria.</p>
+                            <div class="flex gap-2">
+                                <span class="px-3 py-1 text-xs border border-white/20 rounded-full">Logo</span>
+                                <span class="px-3 py-1 text-xs border border-white/20 rounded-full">Frota</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col md:flex-row-reverse group">
+                        <div class="md:w-1/2 h-64 md:h-auto bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80');"></div>
+                        <div class="md:w-1/2 p-10 flex flex-col justify-center md:items-end md:text-right">
+                            <h3 class="font-display font-bold text-3xl mb-2">Lumière Joias</h3>
+                            <p class="text-gray-400 mb-6">Minimalismo de luxo. Logo responsivo, embalagens e pattern proprietário.</p>
+                            <div class="flex gap-2">
+                                <span class="px-3 py-1 text-xs border border-white/20 rounded-full">Pattern</span>
+                                <span class="px-3 py-1 text-xs border border-white/20 rounded-full">Packaging</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-center">
+                    <p class="mb-4 text-gray-400 italic">Já viu o suficiente? Isso é apenas 10%.</p>
+                    <a href="#contato" class="inline-block px-8 py-3 border border-adGreen text-adGreen hover:bg-adGreen hover:text-adBlue transition-all rounded font-bold uppercase text-sm tracking-widest">
+                        Explorar Galeria Completa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-adBlue border-y border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-center font-display text-3xl font-bold mb-16">Quem confiou, <span class="text-adGreen">cresceu.</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-xl relative">
+                    <i class="fa-solid fa-quote-right absolute top-8 right-8 text-4xl text-white/5"></i>
+                    <div class="flex text-adGreen mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"A AD Studio não fez apenas nosso design, eles elevaram nosso ticket médio. O cliente percebe o valor só de olhar."</p>
+                    <div>
+                        <p class="font-bold font-display">Ricardo M.</p>
+                        <p class="text-xs text-gray-500 uppercase">CEO Fintech One</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-8 rounded-xl relative mt-0 md:-mt-4 border-adGreen/30">
+                    <i class="fa-solid fa-quote-right absolute top-8 right-8 text-4xl text-white/5"></i>
+                    <div class="flex text-adGreen mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Eu tinha medo de rebranding, mas a equipe captou a essência perfeitamente. Moderno, limpo e chique."</p>
+                    <div>
+                        <p class="font-bold font-display">Dra. Camila S.</p>
+                        <p class="text-xs text-gray-500 uppercase">Dermatologista</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-xl relative">
+                    <i class="fa-solid fa-quote-right absolute top-8 right-8 text-4xl text-white/5"></i>
+                    <div class="flex text-adGreen mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Velocidade e qualidade absurdas. O mascote que criaram para minha loja virou febre."</p>
+                    <div>
+                        <p class="font-bold font-display">Jonas T.</p>
+                        <p class="text-xs text-gray-500 uppercase">E-commerce Founder</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-adDark">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl font-bold mb-2">Sem caos, apenas método.</h2>
+                <p class="text-gray-400">Como a mágica acontece.</p>
+            </div>
+
+            <div class="relative border-l-2 border-white/10 pl-8 md:pl-16 space-y-12">
+                <div class="relative reveal">
+                    <div class="absolute -left-[41px] md:-left-[73px] top-0 w-6 h-6 rounded-full bg-adBlue border-4 border-adGreen"></div>
+                    <h3 class="text-2xl font-display font-bold text-white mb-2">1. Imersão & Diagnóstico</h3>
+                    <p class="text-gray-400">Mergulhamos no seu universo para entender dores, concorrentes e objetivos.</p>
+                </div>
+                <div class="relative reveal delay-100">
+                    <div class="absolute -left-[41px] md:-left-[73px] top-0 w-6 h-6 rounded-full bg-adBlue border-4 border-adGreen"></div>
+                    <h3 class="text-2xl font-display font-bold text-white mb-2">2. Direção Criativa</h3>
+                    <p class="text-gray-400">Definimos o caminho visual. Moodboards, rascunhos e conceitos iniciais.</p>
+                </div>
+                <div class="relative reveal delay-200">
+                    <div class="absolute -left-[41px] md:-left-[73px] top-0 w-6 h-6 rounded-full bg-adBlue border-4 border-adGreen"></div>
+                    <h3 class="text-2xl font-display font-bold text-white mb-2">3. Construção Visual</h3>
+                    <p class="text-gray-400">Onde a técnica brilha. Design, refinamento e aplicação da identidade.</p>
+                </div>
+                <div class="relative reveal delay-300">
+                    <div class="absolute -left-[41px] md:-left-[73px] top-0 w-6 h-6 rounded-full bg-adBlue border-4 border-white"></div>
+                    <h3 class="text-2xl font-display font-bold text-white mb-2">4. Entrega Premium</h3>
+                    <p class="text-gray-400">Arquivos organizados, manuais de marca e suporte para implementação.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-adBlue">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="font-display text-3xl font-bold mb-12 text-center">Dúvidas Frequentes</h2>
+            
+            <div class="space-y-4">
+                <details class="group glass-card rounded-lg">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-6">
+                        <span>O design é exclusivo ou usam templates?</span>
+                        <span class="transition group-open:rotate-180 text-adGreen"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-400 mt-0 px-6 pb-6 text-sm leading-relaxed border-t border-white/5 pt-4">
+                        100% exclusivo. Na AD Studio, abominamos templates. Cada pixel é desenhado pensando na sua estratégia e na essência da sua marca.
+                    </div>
+                </details>
+
+                <details class="group glass-card rounded-lg">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-6">
+                        <span>Qual o prazo médio de entrega?</span>
+                        <span class="transition group-open:rotate-180 text-adGreen"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-400 mt-0 px-6 pb-6 text-sm leading-relaxed border-t border-white/5 pt-4">
+                        A qualidade exige tempo, mas respeitamos o seu time-to-market. Projetos de identidade levam em média 15-20 dias úteis; social media tem fluxo contínuo.
+                    </div>
+                </details>
+
+                <details class="group glass-card rounded-lg">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-6">
+                        <span>Vocês atendem empresas de fora do Brasil?</span>
+                        <span class="transition group-open:rotate-180 text-adGreen"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-400 mt-0 px-6 pb-6 text-sm leading-relaxed border-t border-white/5 pt-4">
+                        Sim. A linguagem visual é universal. Atendemos clientes globalmente com processos de reunião e entrega 100% digitais.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="py-32 px-6 relative overflow-hidden bg-hero-gradient">
+        <div class="max-w-4xl mx-auto text-center relative z-10 reveal">
+            <h2 class="font-display text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                O próximo nível da sua marca <br>começa com um clique.
+            </h2>
+            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Agenda aberta para projetos selecionados neste mês. Não deixe sua empresa estagnada no passado.
+            </p>
+            <button onclick="window.location.href='#contato'" class="px-10 py-5 bg-adGreen text-adBlue font-extrabold text-xl rounded hover:scale-105 transition-transform shadow-[0_0_40px_rgba(145,205,155,0.3)]">
+                SOLICITAR ORÇAMENTO VIP
+            </button>
+            <p class="mt-4 text-sm text-gray-400 flex items-center justify-center gap-2">
+                <span class="w-2 h-2 bg-green-500 rounded-full"></span> Resposta em até 24h úteis.
+            </p>
+        </div>
+    </section>
+
+    <footer class="bg-[#163B4D] py-12 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-2xl font-display font-bold text-white tracking-tighter">
+                AD <span class="text-adGreen">STUDIO</span>
+            </div>
+            <div class="text-gray-400 text-sm">
+                &copy; 2024 AD Studio. Todos os direitos reservados.
+            </div>
+            <div class="flex gap-6 text-xl text-gray-400">
+                <a href="#" class="hover:text-adGreen transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-adGreen transition"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" class="hover:text-adGreen transition"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>
